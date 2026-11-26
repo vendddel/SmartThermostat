@@ -17,6 +17,6 @@
         <TextBox x:Name="temperatureBox"/>
         
         <CheckBox x:Name="manualModeCheckBox" Content="Kézi Mód"/>
-
+ 
     </StackPanel>
 </Window>
