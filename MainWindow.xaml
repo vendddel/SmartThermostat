@@ -9,12 +9,12 @@
     <StackPanel Margin="20">
         
         <TextBlock x:Name="deviceNameText" Text="Termosztát"/>
-        <TextBox x:Name="roomNameBox"/>
+        <TextBox x:Name="roomNameBox" Text="{Binding ElementName=mainWindow, Path=Title, UpdateSourceTrigger=PropertyChanged}"/>
         
         <Slider x:Name="temperatureSlider" Minimum="16" Maximum="30" Value="21" TickFrequency="1" IsSnapToTickEnabled="True"/>
         
-        <TextBlock x:Name="temperatureText"/>
-        <TextBox x:Name="temperatureBox"/>
+        <TextBlock x:Name="temperatureText" Text="{Binding ElementName=temperatureSlider, Path=Value, StringFormat={}{0} °C}"/>
+        <TextBox x:Name="temperatureBox" Text="{Binding ElementName=temperatureSlider, Path=Value, Mode=TwoWay}"/>
         
         <CheckBox x:Name="manualModeCheckBox" Content="Kézi Mód"/>
  
