@@ -8,15 +8,21 @@
         Title="Nappali" x:Name="mainWindow" Height="450" Width="800">
     <StackPanel Margin="20">
         
-        <TextBlock x:Name="deviceNameText" Text="Termosztát"/>
+        <TextBlock x:Name="deviceNameText" Text="{Binding DeviceName}"/>
         <TextBox x:Name="roomNameBox" Text="{Binding ElementName=mainWindow, Path=Title, UpdateSourceTrigger=PropertyChanged}"/>
         
-        <Slider x:Name="temperatureSlider" Minimum="16" Maximum="30" Value="21" TickFrequency="1" IsSnapToTickEnabled="True"/>
+        <Slider x:Name="temperatureSlider" Minimum="16" Maximum="30" Value="{Binding TargetTemperature}" TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding ElementName=manualModeCheckBox, Path=IsChecked}"/>
         
         <TextBlock x:Name="temperatureText" Text="{Binding ElementName=temperatureSlider, Path=Value, StringFormat={}{0} °C}"/>
-        <TextBox x:Name="temperatureBox" Text="{Binding ElementName=temperatureSlider, Path=Value, Mode=TwoWay}"/>
+        <TextBox x:Name="temperatureBox" Text="{Binding ElementName=temperatureSlider, Path=Value, Mode=TwoWay}" IsEnabled="{Binding ElementName=manualModeCheckBox, Path=IsChecked}"/>
         
-        <CheckBox x:Name="manualModeCheckBox" Content="Kézi Mód"/>
- 
+        <CheckBox x:Name="manualModeCheckBox" Content="Kézi Mód" IsChecked="{Binding IsManualMode}"/>
+
+        <TextBlock Text="Jelenlegi Hőmérséklet"/>
+        <TextBox Text="{Binding CurrentTemperature, StringFormat={}{0} °C}"/>
+
+        <Button Content="Éjszakai Mód" Command="{Binding NightModeCommand}" HorizontalAlignment="Left"/>
+        <Button Content="Szellőztetés" Command="{Binding VentilateCommand}" Margin="" HorizontalAlignment="Left"/>
+
     </StackPanel>
 </Window>
